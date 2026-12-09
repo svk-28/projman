@@ -760,6 +760,7 @@ namespace eval FileOper {
         set widget .
         # set fileFullPath $activeProject
         set fileFullPath [FileOper::ReturnActiveFilePath]
+        if {$fileFullPath eq ""} {return}
 
         file stat $fileFullPath fileInfo
 

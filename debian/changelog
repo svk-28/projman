@@ -1,3 +1,9 @@
+projman (2.0.0-beta10) stable; urgency=medium
+
+  *  Добавлен вывод информации о файле
+
+ -- Sergey Kalinin <svk@svk28.ru>  Wed,  9 Dec 2026 17:44:19 +0300
+
 projman (2.0.0-beta9) stable; urgency=medium
 
   *  Новая сборка
