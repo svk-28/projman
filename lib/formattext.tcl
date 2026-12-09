@@ -74,7 +74,7 @@ proc AlignSelectedTextBySymbol {text {splitChar "|"}} {
             set words [lmap w [split $line $splitChar] {
                 string trim $w
             }]
-            set words [lsearch -all -inline -not -exact $words ""]
+            # set words [lsearch -all -inline -not -exact $words ""]
         }
 
         foreach word $words {
@@ -140,4 +140,3 @@ proc AlignSelectedTextBySemi {{w ""}} {
 proc ExecuteAlignSelectedTextBySemi {text} {
     return [AlignSelectedTextBySymbol $text ";"]
 }
-

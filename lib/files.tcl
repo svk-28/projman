@@ -181,23 +181,24 @@ namespace eval FileOper {
             size {
                 # get file size
                 set size [file size $file]
-                if {$size < 1024} {
-                    set fileSize "$size b"
-                }
-                if {$size >= 1024} {
-                    set s [expr ($size.0) / 1024]
-                    set dot [string first "\." $s]
-                    set int [string range $s 0 [expr $dot - 1]]
-                    set dec [string range $s [expr $dot + 1] [expr $dot + 2]]
-                    set fileSize "$int.$dec Kb"
-                }
-                if {$size >= 1048576} {
-                    set s [expr ($size.0) / 1048576]
-                    set dot [string first "\." $s]
-                    set int [string range $s 0 [expr $dot - 1]]
-                    set dec [string range $s [expr $dot + 1] [expr $dot + 2]]
-                    set fileSize "$int.$dec Mb"
-                }
+                set fileSize [FileOper::ConvertFileAttr size $size]
+                # if {$size < 1024} {
+                    # set fileSize "$size b"
+                # }
+                # if {$size >= 1024} {
+                    # set s [expr ($size.0) / 1024]
+                    # set dot [string first "\." $s]
+                    # set int [string range $s 0 [expr $dot - 1]]
+                    # set dec [string range $s [expr $dot + 1] [expr $dot + 2]]
+                    # set fileSize "$int.$dec Kb"
+                # }
+                # if {$size >= 1048576} {
+                    # set s [expr ($size.0) / 1048576]
+                    # set dot [string first "\." $s]
+                    # set int [string range $s 0 [expr $dot - 1]]
+                    # set dec [string range $s [expr $dot + 1] [expr $dot + 2]]
+                    # set fileSize "$int.$dec Mb"
+                # }
                 return $fileSize
             }
         }
@@ -678,5 +679,116 @@ namespace eval FileOper {
         } else {
             return
         }
+    }
+
+    proc ConvertFileAttr {attribute value} {
+        global tcl_platform
+        set fileAttribute ""
+        # get file modify time
+        switch $attribute {
+            atime -
+            ctime -
+            mtime {
+                set modifyTime [clock format $value -format "%d/%m/%Y, %H:%M"]
+                return $modifyTime
+            }
+            blksize -
+            size {
+                # get file size
+                set size $value
+                if {$size < 1024} {
+                    set fileSize "$size b"
+                }
+                if {$size >= 1024} {
+                    set s [expr ($size.0) / 1024]
+                    set dot [string first "\." $s]
+                    set int [string range $s 0 [expr $dot - 1]]
+                    set dec [string range $s [expr $dot + 1] [expr $dot + 2]]
+                    set fileSize "$int.$dec Kb"
+                }
+                if {$size >= 1048576} {
+                    set s [expr ($size.0) / 1048576]
+                    set dot [string first "\." $s]
+                    set int [string range $s 0 [expr $dot - 1]]
+                    set dec [string range $s [expr $dot + 1] [expr $dot + 2]]
+                    set fileSize "$int.$dec Mb"
+                }
+                return $fileSize
+            }
+            mode {
+                return [FileModeToString $value]
+            }
+            default {
+                return $value
+            }
+        }
+    }
+    proc FileModeToString {mode} {
+        set octal [format %o $mode]
+    
+        set typeBits [string range $octal 0 end-3]
+        set typeMap {
+            100 -
+            040 d
+            120 l
+            060 b
+            020 c
+            010 p
+            140 s
+        }
+        set type [dict get $typeMap $typeBits]
+    
+        set permissions ""
+        foreach digit [split [string range $octal end-2 end] ""] {
+            set d $digit
+            append permissions [expr {$d & 4 ? "r" : "-"}]
+            append permissions [expr {$d & 2 ? "w" : "-"}]
+            append permissions [expr {$d & 1 ? "x" : "-"}]
+        }
+    
+        return "$type$permissions"
+    }
+    proc ReturnActiveFilePath {} {
+        global nbEditor tree
+        set treeItem [$tree selection]
+        set filePath [Tree::GetItemID $tree $treeItem]
+        return $filePath
+    }
+    
+    proc ShowInfo {} {
+        global activeProject
+        set widget .
+        # set fileFullPath $activeProject
+        set fileFullPath [FileOper::ReturnActiveFilePath]
+
+        file stat $fileFullPath fileInfo
+
+        if [winfo exists .fileInfo] {destroy .fileInfo}
+        set tip [toplevel .fileInfo -bd 1 -relief solid]
+        wm transient $tip .
+        # wm overrideredirect $tip 1
+        set x [winfo pointerx $widget]
+        set y [winfo pointery $widget]
+        
+        wm geometry $tip +[expr {$x + 10}]+[expr {$y + 10}]
+        
+        grid columnconfigure $tip 0 -weight 0
+        grid columnconfigure $tip 1 -weight 1
+        
+        ttk::label $tip.lkey0 -text "File name"
+        ttk::label $tip.lvalue0 -text $fileFullPath
+
+        grid $tip.lkey0 $tip.lvalue0 -sticky we -padx 1 -pady 1
+
+        set i 1
+        foreach {key value} [array get fileInfo] {
+            ttk::label $tip.lkey$i -text "$key"
+            ttk::label $tip.lvalue$i -text "[FileOper::ConvertFileAttr $key $value]"
+            grid $tip.lkey$i $tip.lvalue$i -sticky we -padx 1 -pady 1
+            incr i
+        }
+        bind $tip <Escape> {destroy [winfo toplevel %W]}
+
+        # after 5000 [list destroy $tip]
     }
 }

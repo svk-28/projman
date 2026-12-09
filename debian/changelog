@@ -1,5 +1,11 @@
 projman (2.0.0-beta9) stable; urgency=medium
 
+  *  Новая сборка
+
+ -- Sergey Kalinin <svk@svk28.ru>  Sun, 11 Oct 2026 16:24:37 +0300
+
+projman (2.0.0-beta9) stable; urgency=medium
+
   *  Добавлено выравнивание текста по '|' и ';'
 
  -- Sergey Kalinin <svk@nuk-svk.ru>  Thu,  8 Oct 2026 22:39:11 +0300
@@ -568,6 +574,7 @@ projman (2.0.0-alfa0) stable; urgency=medium
   *  Some changes into GUI (tabs)
 
  -- svkalinin <banzaj28@yandex.ru>  Thu,  5 Jul 2018 08:41:18 +0300
+
 
 
 

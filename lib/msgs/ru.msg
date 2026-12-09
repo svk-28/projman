@@ -85,6 +85,7 @@
 ::msgcat::mcset ru "Exit" "Выход"
 ::msgcat::mcset ru "File" "Файл"
 ::msgcat::mcset ru "Files" "Файлах"
+::msgcat::mcset ru "File info" "Информация о файле"
 ::msgcat::mcset ru "File already exists. Overwrite?" "Файл уже существует. Переписать?"
 ::msgcat::mcset ru "File was deleted" "Файл был удалён"
 ::msgcat::mcset ru "File was modifyed. Close?" "Файл был изменен. Закрыть?"

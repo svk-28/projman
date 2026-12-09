@@ -24,6 +24,7 @@ proc GetFileMenu {m} {
     $m add command -label [::msgcat::mc "Close file"] -command {FileOper::Close}\
         -accelerator "Ctrl+w"
     $m add command -label [::msgcat::mc "Close all"] -command {FileOper::CloseAll}
+    $m add command -label [::msgcat::mc "File info"] -command {FileOper::ShowInfo}
 
     $m add separator
     menu $m.openRecent
