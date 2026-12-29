@@ -81,13 +81,19 @@ proc GetEditMenu {m} {
     menu $m.convertNamingStyle
     $m add cascade -label [::msgcat::mc "Convert naming style"] -menu $m.convertNamingStyle
     GetConvertIdentCaseMenu $m.convertNamingStyle
+    $m add command -label [::msgcat::mc "Text format validation"] -command "Validate text"\
+    -accelerator "Alt+V"
 
     $m add separator
     $m add command -label [::msgcat::mc "Find in files"] -command "FileOper::FindInFiles"\
     -accelerator "Ctrl+Shift+F"
     $m add command -label [::msgcat::mc "Replace in files"] -command FileOper::ReplaceInFiles\
     -accelerator "Ctrl+Shift+RV"
+    $m add command -label [::msgcat::mc "File format validation"] -command "Validate file"\
+    -accelerator "Alt+F"
+
     $m add separator
+    
     $m add command -label [::msgcat::mc "Insert image"] -accelerator "Ctrl+I"\
         -command ImageBase64Encode
     $m add command -label [::msgcat::mc "Insert color code"]\

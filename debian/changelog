@@ -1,11 +1,12 @@
+projman (2.0.0-beta11) stable; urgency=medium
+
+  *  Добавлена проверка форматирования (структуры) YAML и JSON файлов
+
+ -- Sergey Kalinin <svk@svk28.ru>  Tue,  29 Dec 2026 21:20:19 +0300
+
 projman (2.0.0-beta10) stable; urgency=medium
 
   *  Добавил проверку на пустое имя файла в File Info
-
- -- Sergey Kalinin <svk@svk28.ru>  Wed,  9 Dec 2026 17:51:24 +0300
-
-projman (2.0.0-beta10) stable; urgency=medium
-
   *  Добавлен вывод информации о файле
 
  -- Sergey Kalinin <svk@svk28.ru>  Wed,  9 Dec 2026 17:44:19 +0300
@@ -586,7 +587,6 @@ projman (2.0.0-alfa0) stable; urgency=medium
   *  Some changes into GUI (tabs)
 
  -- svkalinin <banzaj28@yandex.ru>  Thu,  5 Jul 2018 08:41:18 +0300
-
 
 
 
